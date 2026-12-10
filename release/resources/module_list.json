@@ -1,5 +1,8 @@
 {
     "central_only_modules": [
+        "module-ballerina-dataservice",
+        "module-ballerina-dataservice.graphql",
+        "module-ballerina-dataservice.http",
         "module-ballerina-pdf",
         "module-ballerina-smb",
         "module-ballerina-xlsx",
@@ -43,6 +46,17 @@
         {
             "name": "module-ballerina-data.yaml",
             "version_key": "stdlibDataYamlVersion"
+        },
+        {
+            "name": "module-ballerina-dataservice"
+        },
+        {
+            "name": "module-ballerina-dataservice.graphql",
+            "version_key": "stdlibDataserviceGraphqlVersion"
+        },
+        {
+            "name": "module-ballerina-dataservice.http",
+            "version_key": "stdlibDataserviceHttpVersion"
         },
         {
             "name": "module-ballerina-edi"
