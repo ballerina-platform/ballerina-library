@@ -1,17 +1,15 @@
 import ballerina/io;
 import ballerina/test;
 
-final readonly & string[] centralOnlyModules = check getCentralOnlyModules();
-
-isolated function getCentralOnlyModules() returns readonly & string[]|error {
-    ModuleNameList moduleNameList = check (check io:fileReadJson("../release/resources/module_list.json")).fromJsonWithType();
-    return moduleNameList.central_only_modules.cloneReadOnly();
-}
+// Reads the hand-edited module list, which lists a new module before the generated stdlib_modules.json does.
+final readonly & ModuleNameList moduleNameList =
+    check (check io:fileReadJson("../release/resources/module_list.json")).fromJsonWithType();
+final readonly & string[] centralOnlyModules = moduleNameList.central_only_modules;
 
 @test:Config
 isolated function partitionByDistributionPackagingTest() {
     LibraryModulesByPackaging partitionedModules =
-        partitionByDistributionPackaging(list.library_modules, centralOnlyModules);
+        partitionByDistributionPackaging(moduleNameList.library_modules, centralOnlyModules);
 
     string[] packagedModuleNames = from Module module in partitionedModules.packaged select module.name;
     string[] centralOnlyModuleNames = from Module module in partitionedModules.centralOnly select module.name;
@@ -25,5 +23,5 @@ isolated function partitionByDistributionPackagingTest() {
     test:assertTrue(packagedModuleNames.indexOf(IO_MODULE) is int,
             string `${IO_MODULE} should be classified as packed with the distribution`);
     test:assertEquals(partitionedModules.packaged.length() + partitionedModules.centralOnly.length(),
-            list.library_modules.length());
+            moduleNameList.library_modules.length());
 }
